@@ -366,3 +366,13 @@
     pill.innerHTML = `<span class="dot${n ? " on" : ""}"></span>${n ? `League live - ${n} playing now` : "League open - nobody playing this minute"} · <a class="ln" href="${ROOT}league/">ladder</a>`;
   }).catch(() => {});
 })();
+
+
+// the feature tour on the home page: swap the poster for the YouTube player only when a visitor clicks it
+document.querySelectorAll("a.video[data-yt]").forEach(a => a.addEventListener("click", ev => {
+  ev.preventDefault();
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+  f.title = a.getAttribute("aria-label") || "Video"; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  a.replaceWith(Object.assign(document.createElement("div"), {className: "video"})); document.querySelector(".tour div.video").appendChild(f);
+}));
