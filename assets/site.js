@@ -69,7 +69,7 @@
     const data = await (await fetch(db.dataset.src)).json();
     const kind = db.dataset.kind, cnt = $("#f-count"), more = $("#f-more"), panel = $("#f-panel"), advBtn = $("#f-adv"), active = $("#f-active");
     const F = { q: $("#f-q"), qual: $("#f-qual"), slot: $("#f-slot"), type: $("#f-type"), class: $("#f-class"), sort: $("#f-sort"),
-                lmin: $("#f-lmin"), lmax: $("#f-lmax"), tier: $("#f-tier"), sock: $("#f-sock"), diff: $("#f-diff"), src: $("#f-src") };
+                lmin: $("#f-lmin"), lmax: $("#f-lmax"), tier: $("#f-tier"), sock: $("#f-sock"), diff: $("#f-diff"), src: $("#f-src"), rare: $("#f-rare") };
     const hy = $("#f-heyday"), tagBtns = $$("#f-tags .tag"), DIFF = ["Normal", "Nightmare", "Hell", "Endgame"];
     const tagLabel = Object.fromEntries(tagBtns.map(b => [b.dataset.tag, b.textContent]));
     const tags = new Set();
@@ -80,7 +80,7 @@
     for (const [k, el] of Object.entries(F)) if (el && p0.get(k) !== null) el.value = p0.get(k);
     if (hy && p0.get("heyday")) hy.checked = true;
     (p0.get("tags") || "").split(",").filter(t => tagLabel[t]).forEach(t => tags.add(t));
-    const advUsed = () => ["lmin", "lmax", "tier", "sock", "diff", "src"].some(k => F[k]?.value) || hy?.checked || tags.size;
+    const advUsed = () => ["lmin", "lmax", "tier", "sock", "diff", "src", "rare"].some(k => F[k]?.value) || hy?.checked || tags.size;
     const openPanel = on => { if (!panel) return; panel.hidden = !on; advBtn?.setAttribute("aria-expanded", on); advBtn?.classList.toggle("on", on); };
     openPanel(!!advUsed());
     advBtn?.addEventListener("click", () => openPanel(panel.hidden));
@@ -94,7 +94,7 @@
       const rn = x.rn ? `<div class="runes">${esc(x.rn)}</div>` : "";
       const set = x.set ? `<div class="bs">${esc(x.set)}</div>` : "";
       return `<a class="tip q-${qClass(x)}" href="${href(x)}">${x.h && x.q !== "crafted" ? '<span class="badge">Heyday</span>' : ""}
-        <div class="art">${icon(x.i)}</div><div class="nm">${esc(x.n)}</div><div class="bs">${esc(x.b)}</div>${set}${rn}${top}${rq}${pr}${pc}</a>`;
+        <div class="art">${icon(x.i)}</div><div class="nm">${esc(x.n)}</div><div class="bs">${esc(x.b)}</div>${set}${rn}${top}${rq}${pr}${pc}${x.ra ? `<div class="ra">${esc(x.ra)} drop</div>` : ""}</a>`;
     };
     const val = k => F[k] ? F[k].value : "";
     function match(x, words) {
@@ -110,6 +110,7 @@
       if (val("diff") && (!x.dl || DIFF.indexOf(x.dl) > DIFF.indexOf(val("diff")))) return false;   // "Hell and up": drops by Hell
       if (val("diff") === "Endgame" && x.dl !== "Endgame") return false;
       if (val("src") && !list(x.src).includes(val("src"))) return false;
+      if (val("rare") && x.ra !== val("rare")) return false;
       if (hy && hy.checked && !x.h) return false;
       for (const t of tags) if (!list(x.g).includes(t)) return false;
       return words.every(w => x.f.includes(w));
@@ -117,7 +118,7 @@
     function chips() {   // what's filtering right now, each removable
       const out = [];
       const lab = k => F[k].selectedOptions ? F[k].selectedOptions[0].textContent : F[k].value;
-      for (const k of ["qual", "slot", "type", "class", "tier", "sock", "diff", "src"]) if (val(k)) out.push([k, lab(k)]);
+      for (const k of ["qual", "slot", "type", "class", "tier", "sock", "diff", "src", "rare"]) if (val(k)) out.push([k, lab(k)]);
       if (val("lmin") || val("lmax")) out.push(["lvl", `Level ${val("lmin") || 0}-${val("lmax") || "any"}`]);
       if (hy?.checked) out.push(["heyday", "Heyday only"]);
       for (const t of tags) out.push(["tag:" + t, tagLabel[t]]);

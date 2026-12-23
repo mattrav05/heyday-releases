@@ -184,6 +184,7 @@ a.tip:hover { border-color: var(--unique); transform: translateY(-1px); }
 .tip .w { color: var(--white); }
 .tip .rq { color: var(--white); margin-bottom: 6px; }
 .tip .rq.no { color: var(--req); }
+.tip .ra { margin-top: 8px; font-size: .85em; color: var(--muted); }
 .tip .p { color: var(--magic); }
 .tip .pc { color: var(--set); font-size: 14px; margin-top: 6px; }
 .tip .runes { color: var(--unique); font-family: var(--display); letter-spacing: .05em; margin-bottom: 4px; }
